@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Hassan UI/UX Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-gold: #ffc221;
+            --dark-bg: #0f0f0f;
+            --darker-bg: #0a0a0a;
+            --section-bg: #1a1a1a;
+            --light-text: #ffffff;
+            --gray-text: #a0a0a0;
+            --accent-gradient: linear-gradient(135deg, #ffc221, #ffdb58);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light-text);
+            background: var(--dark-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15,15,15,0.98);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--dark-bg);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--light-text);
+            letter-spacing: 1px;
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 26px; height: 2px;
+            background: var(--light-text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Nav */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover { color: var(--primary-gold); }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a.active::after,
+        nav ul li a:hover::after { width: 100%; }
+
+        /* ── PAGE HERO ── */
+        .page-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255,194,33,0.15) 0%, transparent 70%);
+            top: -400px; right: -400px;
+            border-radius: 50%;
+            animation: floatAnim 20s infinite ease-in-out;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,194,33,0.1) 0%, transparent 70%);
+            bottom: -300px; left: -300px;
+            border-radius: 50%;
+            animation: floatAnim 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes floatAnim {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(50px,50px) scale(1.1); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-title span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--gray-text);
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── PORTFOLIO SECTION ── */
+        .portfolio-section {
+            padding: 80px 0;
+            background: var(--dark-bg);
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--section-bg);
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: var(--dark-bg);
+            border-color: var(--primary-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,194,33,0.3);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+            height: 380px;
+            background: var(--section-bg);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item.hidden { display: none; }
+
+        .portfolio-item:hover { transform: translateY(-10px); }
+
+        .portfolio-image { width: 100%; height: 100%; overflow: hidden; }
+
+        .portfolio-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image img { transform: scale(1.15); }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-category {
+            background: rgba(255,194,33,0.2);
+            border: 1px solid rgba(255,194,33,0.5);
+            color: var(--primary-gold);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .portfolio-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .portfolio-description {
+            color: rgba(255,255,255,0.85);
+            text-align: center;
+            margin-bottom: 1.2rem;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .portfolio-links { display: flex; gap: 1rem; }
+
+        .portfolio-link {
+            width: 48px; height: 48px;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .portfolio-link:hover {
+            transform: scale(1.1) rotate(360deg);
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        /* Load More */
+        .load-more-section {
+            text-align: center;
+            margin-top: 3.5rem;
+        }
+
+        .btn-load-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--primary-gold);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-load-more:hover {
+            background: var(--accent-gradient);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255,194,33,0.4);
+        }
+
+        /* ── STATS SECTION ── */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--section-bg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--dark-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(255,194,33,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255,194,33,0.2);
+        }
+
+        .stat-icon {
+            width: 75px; height: 75px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover .stat-icon { transform: rotateY(360deg); }
+        .stat-icon i { font-size: 1.8rem; color: var(--dark-bg); }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label { color: var(--gray-text); font-size: 0.95rem; font-weight: 500; }
+
+        /* ── FOOTER ── */
+        .footer {
+            padding: 2rem 0;
+            background: var(--darker-bg);
+            text-align: center;
+            color: var(--gray-text);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            width: 45px; height: 45px;
+            background: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gradient);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+        }
+
+        /* ═══════════════════════════════
+           RESPONSIVE BREAKPOINTS
+        ═══════════════════════════════ */
+
+        /* Tablet (≤1024px) */
+        @media (max-width: 1024px) {
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Mobile (≤768px) */
+        @media (max-width: 768px) {
+            .header { padding: 1rem 0; }
+
+            .logo-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+            .logo-text { font-size: 1.3rem; }
+
+            /* Show hamburger */
+            .menu-toggle { display: flex; }
+
+            nav {
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: rgba(10,10,10,0.98);
+                backdrop-filter: blur(20px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: translateX(-100%);
+                transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
+                z-index: 999;
+            }
+
+            nav.active { transform: translateX(0); }
+
+            nav ul {
+                flex-direction: column;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            nav ul li a { font-size: 1.5rem; font-weight: 700; }
+
+            .portfolio-section { padding: 60px 0; }
+
+            .filter-buttons { gap: 0.7rem; margin-bottom: 2.5rem; }
+            .filter-btn { padding: 0.6rem 1.3rem; font-size: 0.82rem; }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .portfolio-item { height: 320px; }
+
+            /* On mobile: always show overlay info (tap-friendly) */
+            .portfolio-overlay {
+                opacity: 1;
+                background: rgba(0,0,0,0.45);
+                -webkit-backdrop-filter: blur(4px);
+                backdrop-filter: blur(4px);
+                justify-content: flex-end;
+                padding: 1.5rem;
+                align-items: flex-start;
+            }
+
+            .portfolio-category { font-size: 0.75rem; padding: 0.3rem 1rem; }
+            .portfolio-title { font-size: 1.2rem; text-align: left; }
+            .portfolio-description { display: none; } /* hidden on mobile to save space */
+            .portfolio-links { gap: 0.7rem; }
+            .portfolio-link { width: 42px; height: 42px; font-size: 1rem; }
+
+            .stats-section { padding: 60px 0; }
+            .stats-grid { gap: 1.5rem; }
+            .stat-card { padding: 1.8rem 1rem; }
+            .stat-number { font-size: 2.2rem; }
+
+            .load-more-section { margin-top: 2.5rem; }
+            .btn-load-more { padding: 0.9rem 2rem; font-size: 0.95rem; }
+
+            .footer p { font-size: 0.9rem; }
+        }
+
+        /* Small mobile (≤480px) */
+        @media (max-width: 480px) {
+            .container { padding: 0 15px; }
+
+            .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
+            .logo-text { font-size: 1.1rem; }
+
+            .page-hero { padding: 110px 15px 50px; }
+
+            .portfolio-section { padding: 50px 0; }
+
+            .filter-buttons { gap: 0.5rem; }
+            .filter-btn { padding: 0.55rem 1rem; font-size: 0.78rem; }
+
+            .portfolio-item { height: 280px; border-radius: 15px; }
+
+            .stats-section { padding: 50px 0; }
+            .stats-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .stat-icon { width: 65px; height: 65px; }
+            .stat-icon i { font-size: 1.5rem; }
+            .stat-number { font-size: 2.5rem; }
+
+            .social-links a { width: 38px; height: 38px; }
+            .footer p { font-size: 0.85rem; padding: 0 10px; }
+            .footer { padding: 1.5rem 0; }
+        }
+
+        /* Extra small (≤360px) */
+        @media (max-width: 360px) {
+            .logo-icon { width: 32px; height: 32px; font-size: 0.9rem; }
+            .logo-text { font-size: 1rem; }
+            .filter-btn { padding: 0.5rem 0.8rem; font-size: 0.75rem; }
+            .portfolio-item { height: 250px; }
+            .btn-load-more { padding: 0.85rem 1.5rem; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">Hassan</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="project.html" class="active">Project</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-inner">
+            <h1 class="page-title">My <span>Project</span></h1>
+            <p class="page-subtitle">Showcasing my best work and creative projects</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="app">App Design</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="ui">UI/UX</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioGrid">
+
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <img src="p1.jpg" alt="Burger Website">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">Web Design</span>
+                        <h3 class="portfolio-title">Burger Website</h3>
+                        <p class="portfolio-description">Modern burger website with interactive menu, smooth animations aur responsive design.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/Burger/" target="_blank" rel="noopener noreferrer" title="View Live Demo" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/Burger.git" target="_blank" rel="noopener noreferrer" title="View Source Code" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="app">
+                    <div class="portfolio-image">
+                        <img src="slide-01.jpg" alt="Fitness Training Web">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">App Design</span>
+                        <h3 class="portfolio-title">Fitness Training Web</h3>
+                        <p class="portfolio-description">Training Studio is a modern, responsive fitness website template built on Bootstrap, perfect for gyms, yoga studios, and workout programs.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/training/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/training.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="branding">
+                    <div class="portfolio-image">
+                        <img src="service-2.jpg" alt="Coffee Brand Identity">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">Branding</span>
+                        <h3 class="portfolio-title">Coffee Brand Identity</h3>
+                        <p class="portfolio-description">Complete brand identity for premium coffee shop.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/Coffee/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/Coffee.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <img src="hero-img.png" alt="Restaurant Website">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">Web Design</span>
+                        <h3 class="portfolio-title">Restaurant Website</h3>
+                        <p class="portfolio-description">Elegant website with online reservation system.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/port/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/port.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="app">
+                    <div class="portfolio-image">
+                        <img src="about-img.jpg" alt="Travel Booking App">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">App Design</span>
+                        <h3 class="portfolio-title">Travel Booking App</h3>
+                        <p class="portfolio-description">Book flights and hotels in one platform.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/Travel/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/Travel.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="branding">
+                    <div class="portfolio-image">
+                        <img src="blog-1.jpg" alt="Tech Startup Logo">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">Branding</span>
+                        <h3 class="portfolio-title">Tech Startup Logo</h3>
+                        <p class="portfolio-description">Modern logo design for innovative startup.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/HighTech/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/HighTech.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="ui">
+                    <div class="portfolio-image">
+                        <img src="download (1).jpg" alt="Internet Service">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-category">UI/UX</span>
+                        <h3 class="portfolio-title">Internet Service</h3>
+                        <p class="portfolio-description">Provides fast and reliable internet for homes and businesses with stable connections and friendly support.</p>
+                        <div class="portfolio-links">
+                            <a href="https://hassan152-art.github.io/Internet-Service/" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-link"></i></a>
+                            <a href="https://github.com/hassan152-art/Internet-Service.git" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="fas fa-code"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-section">
+                <button class="btn-load-more" id="loadMoreBtn">
+                    Load More Projects
+                    <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Awards Won</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2024 All Rights Reserved. Designed by Hassan</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+
+        menuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            nav.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => item.classList.add('hidden'), 350);
+                    }
+                });
+            });
+        });
+
+        // Load More
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            alert('Loading more projects... (This is a demo)');
+        });
+    </script>
+
+</body>
+</html>
